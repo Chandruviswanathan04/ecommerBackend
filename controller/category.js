@@ -52,10 +52,10 @@ export const editCategory = async (req, res) => {
     let sql = "UPDATE categories SET name = ?";
     let values = [name];
 
-    if (imagePaths[0]) {
-      sql += ", image = ?";
-      values.push(imagePaths[0]);
-    }
+    // if (imagePaths[0]) {
+    //   sql += ", image = ?";
+    //   values.push(imagePaths[0]);
+    // }
 
     sql += " WHERE id = ?";
     values.push(id);

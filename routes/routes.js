@@ -17,6 +17,7 @@ import {
   deleteSubCategory,
   editCategory,
   gesubtCategories,
+  getAllSubtCategories,
   getCategories,
   getCategoriesWithSubcategories,
 } from "../controller/category.js";
@@ -73,6 +74,7 @@ router.post("/editcategory", upload.array("images", 5), editCategory);
 router.post("/addsubcategory", upload.array("images", 5), addsubcategory);
 router.get("/categories", getCategories);
 router.post("/subcategories", gesubtCategories);
+router.get("/allSubcategories", getAllSubtCategories);
 router.post("/deletecategory", deleteCategory);
 router.post("/deletesubcategory", deleteSubCategory);
 router.get("/category/all", getCategoriesWithSubcategories);

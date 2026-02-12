@@ -255,6 +255,28 @@ export const gesubtCategories = async (req, res) => {
   }
 };
 
+export const getAllSubtCategories = async (req, res) => {
+  try {
+    const [rows] = await db.query(
+      "SELECT * FROM subcategories WHERE  deleted_at is null ORDER BY id DESC",
+      []
+    );
+        for (const row of rows) {
+      row.image = `${process.env.ASSET_URL}/${row.image}`
+    }
+    res.status(200).json({
+      success: true,
+      data: rows,
+    });
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 export const deleteCategory = async (req, res) => {
   try {
     const { id } = req.body;
